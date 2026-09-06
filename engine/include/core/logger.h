@@ -30,22 +30,22 @@ class IC_API CriticalEngineException : public std::runtime_error
 public:
         explicit CriticalEngineException(const std::string &message) : std::runtime_error(message) {}
 };
-class IC_API logger
+class IC_API Logger
 {
 public:
-        static void init();
+        static void Init();
 
-        static std::shared_ptr<spdlog::logger> &getCoreLogger();
-        static std::shared_ptr<spdlog::logger> &getClientLogger();
+        static std::shared_ptr<spdlog::logger> &GetCoreLogger();
+        static std::shared_ptr<spdlog::logger> &GetClientLogger();
 
         // exception handling configuration
-        static void setErrorHandling(const ErrorHandlingConfig &config);
-        static ErrorHandlingConfig &getErrorHandlingConfig();
+        static void                 SetErrorHandling(const ErrorHandlingConfig &config);
+        static ErrorHandlingConfig &GetErrorHandlingConfig();
 
-        static void handleError(const std::string &message, bool isCritical = false);
+        static void HandleError(const std::string &message, bool isCritical = false);
 
 private:
-        // fixed
+        // fix:
         // https://stackoverflow.com/questions/73511416/using-a-static-class-fuction-causes-a-linker-error-thanks-to-an-unresolved-exte
         static std::shared_ptr<spdlog::logger> s_CoreLogger;
         static std::shared_ptr<spdlog::logger> s_ClientLogger;  // https://github.com/gabime/spdlog/issues/1505
@@ -56,38 +56,38 @@ private:
 }  // namespace ic
 
 // core log macros
-#define IC_CORE_WARN(...) ::ic::logger::getCoreLogger()->warn(__VA_ARGS__)
-#define IC_CORE_INFO(...) ::ic::logger::getCoreLogger()->info(__VA_ARGS__)
-#define IC_CORE_TRACE(...) ::ic::logger::getCoreLogger()->trace(__VA_ARGS__)
+#define IC_CORE_WARN(...) ::ic::Logger::GetCoreLogger()->warn(__VA_ARGS__)
+#define IC_CORE_INFO(...) ::ic::Logger::GetCoreLogger()->info(__VA_ARGS__)
+#define IC_CORE_TRACE(...) ::ic::Logger::GetCoreLogger()->trace(__VA_ARGS__)
 #define IC_CORE_ERROR(...)                                                                                             \
         do                                                                                                             \
         {                                                                                                              \
-                ::ic::logger::getCoreLogger()->error(__VA_ARGS__);                                                     \
-                ::ic::logger::handleError(fmt::format(__VA_ARGS__), false);                                            \
+                ::ic::Logger::GetCoreLogger()->error(__VA_ARGS__);                                                     \
+                ::ic::Logger::HandleError(fmt::format(__VA_ARGS__), false);                                            \
         } while (0)
 
 #define IC_CORE_CRITICAL(...)                                                                                          \
         do                                                                                                             \
         {                                                                                                              \
-                ::ic::logger::getCoreLogger()->critical(__VA_ARGS__);                                                  \
-                ::ic::logger::handleError(fmt::format(__VA_ARGS__), true);                                             \
+                ::ic::Logger::GetCoreLogger()->critical(__VA_ARGS__);                                                  \
+                ::ic::Logger::HandleError(fmt::format(__VA_ARGS__), true);                                             \
         } while (0)
 
 // client log macros
-#define IC_WARN(...) ::ic::logger::getClientLogger()->warn(__VA_ARGS__)
-#define IC_INFO(...) ::ic::logger::getClientLogger()->info(__VA_ARGS__)
-#define IC_TRACE(...) ::ic::logger::getClientLogger()->trace(__VA_ARGS__)
+#define IC_WARN(...) ::ic::Logger::GetClientLogger()->warn(__VA_ARGS__)
+#define IC_INFO(...) ::ic::Logger::GetClientLogger()->info(__VA_ARGS__)
+#define IC_TRACE(...) ::ic::Logger::GetClientLogger()->trace(__VA_ARGS__)
 #define IC_ERROR(...)                                                                                                  \
         do                                                                                                             \
         {                                                                                                              \
-                ::ic::logger::getClientLogger()->error(__VA_ARGS__);                                                   \
-                ::ic::logger::handleError(fmt::format(__VA_ARGS__), false);                                            \
+                ::ic::Logger::GetClientLogger()->error(__VA_ARGS__);                                                   \
+                ::ic::Logger::HandleError(fmt::format(__VA_ARGS__), false);                                            \
         } while (0)
 #define IC_CRITICAL(...)                                                                                               \
         do                                                                                                             \
         {                                                                                                              \
-                ::ic::logger::getClientLogger()->critical(__VA_ARGS__);                                                \
-                ::ic::logger::handleError(fmt::format(__VA_ARGS__), true);                                             \
+                ::ic::Logger::GetClientLogger()->critical(__VA_ARGS__);                                                \
+                ::ic::Logger::HandleError(fmt::format(__VA_ARGS__), true);                                             \
         } while (0)`
 
 // error handling macros

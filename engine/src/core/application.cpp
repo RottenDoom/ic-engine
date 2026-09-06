@@ -10,6 +10,7 @@
 
 // TODO: add a linux build with wayland to start building with valgrind memory checks
 // TODO: scene saving fix and generalize and fix the workflow of my rendering pipeline.
+/** TODO: The paths should be in constants file. */
 
 namespace ic
 {
@@ -19,7 +20,7 @@ Application *Application::s_Instance = nullptr;
 Application::Application(window_props &properties)
 {
         isRunning = true;
-        ic::logger::init();
+        ic::Logger::Init();
 
         m_Window = Window::create(properties);
         m_Window->setEventCallback(BIND_EVENT(OnEvent));

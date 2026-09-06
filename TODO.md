@@ -8,6 +8,9 @@
 - [x] Skybox
 - [x] Light mesh (Now add material to it)
 - [ ] Texture and material assets + samplers
+  - [ ] Load in texture and apply to material and save asset.
+  - [ ] Chnage mip maping and patterns according to OpenGL.
+- [ ] Character controller.
 - [ ] Profiling and meshoptimizer.
 - [ ] use gluniformiv for editing through editor.
 - [ ] Material Edit panel and skybox + shadow mapping.
@@ -21,7 +24,7 @@
 - [ ] #include support (for reuse across many shaders), you need to implement it on the C++ side — read the file, string-replace #include "x" with the content of x, then pass the final concatenated string to glShaderSource. That's how engines like Godot and Unity handle it.
 - [ ] Add camera properties in view i guess.
 - [ ] Change IMGUI panel colors and change fonts
-  - [ ] Basic materials panels
+  - [x] Basic materials panels
   - [x] Lighting system panel
 - [ ] Texture plane system
 - [ ] Make a good default asset directory structure.
@@ -31,7 +34,8 @@
 ### ISSUES
 - [ ] [CURR] Multiple ref counts for just loaded models
 - [ ] [CURR] Loading multiple scenes causes to ref count to increase does not unloads the model.
-- [ ] Shaders should show better logs. instead of just compilation failed.
+- [x] Shaders should show better logs. instead of just compilation failed.
+- [ ] Hanlding nullptrs in logger.
 - [ ] When save as just example.scene we get an error.
 - [ ] Exception handling.
 - [ ] Finding bugs everywhere needs testing.

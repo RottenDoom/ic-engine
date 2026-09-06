@@ -7,31 +7,31 @@
 namespace ic
 {
 
-std::shared_ptr<spdlog::logger> logger::s_CoreLogger;
-std::shared_ptr<spdlog::logger> logger::s_ClientLogger;
-ErrorHandlingConfig logger::s_ErrorConfig;
+std::shared_ptr<spdlog::logger> Logger::s_CoreLogger;
+std::shared_ptr<spdlog::logger> Logger::s_ClientLogger;
+ErrorHandlingConfig             Logger::s_ErrorConfig;
 
-std::shared_ptr<spdlog::logger>& logger::getCoreLogger()
+std::shared_ptr<spdlog::logger> &Logger::GetCoreLogger()
 {
         return s_CoreLogger;
 }
 
-std::shared_ptr<spdlog::logger>& logger::getClientLogger()
+std::shared_ptr<spdlog::logger> &Logger::GetClientLogger()
 {
         return s_ClientLogger;
 }
 
-void logger::setErrorHandling(const ErrorHandlingConfig& config)
+void Logger::SetErrorHandling(const ErrorHandlingConfig &config)
 {
         s_ErrorConfig = config;
 }
 
-ErrorHandlingConfig& logger::getErrorHandlingConfig()
+ErrorHandlingConfig &Logger::GetErrorHandlingConfig()
 {
         return s_ErrorConfig;
 }
 
-void logger::handleError(const std::string& message, bool isCritical)
+void Logger::HandleError(const std::string &message, bool isCritical)
 {
         if (isCritical)
         {
@@ -61,7 +61,7 @@ void logger::handleError(const std::string& message, bool isCritical)
         }
 }
 
-void logger::init()
+void Logger::Init()
 {
         std::vector<spdlog::sink_ptr> logSinks;
         logSinks.emplace_back(std::make_shared<spdlog::sinks::stdout_color_sink_mt>());
