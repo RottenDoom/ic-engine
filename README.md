@@ -21,10 +21,22 @@ git submodule update --init --recursive
 git lfs pull
 ```
 
-- Build the project using cmake. You have to install cmake version 3.28+.
+- Build the project using cmake. You have to install cmake version 3.28+
 
+
+#### Windows
 ```bash
 build-all.bat gcc debug
+```
+
+#### Linux
+```bash
+cmake -S . -B build/linux-gcc-debug \
+      -G Ninja \
+      -DCMAKE_BUILD_TYPE=Debug \
+      -DCMAKE_C_COMPILER=gcc \
+      -DCMAKE_CXX_COMPILER=g++
+cmake --build build/linux-gcc-debug --parallel $(nproc)
 ```
 
 OR
