@@ -27,6 +27,10 @@ project(ic_engine
 )
 
 message(STATUS "ic_engine v${PROJECT_VERSION}  build=${CMAKE_BUILD_TYPE}")
+message(STATUS "ic_engine build environment:")
+message(STATUS "ic_engine System Name     : ${CMAKE_SYSTEM_NAME}")
+message(STATUS "ic_engine Host Name       : ${CMAKE_SYSTEM}")
+message(STATUS "ic_engine Target Host Name: ${CMAKE_HOST_SYSTEM}")
 
 # Backend validation
 if(IC_ENGINE_USE_VULKAN)

@@ -70,8 +70,6 @@ endif()
 
 add_library(imgui STATIC ${IMGUI_SRC})
 
-# TODO: this is only for windows backends for others as well needed.
-target_compile_definitions(imgui PRIVATE GLFW_EXPOSE_NATIVE_WIN32)
 
 target_include_directories(imgui PUBLIC
     ${IMGUI_DIR}
@@ -79,12 +77,32 @@ target_include_directories(imgui PUBLIC
     ${PROJECT_SOURCE_DIR}/third-party/glfw/include
 )
 
-
-
 target_compile_definitions(imgui PUBLIC
     IMGUI_ENABLE_DOCKING
     IMGUI_ENABLE_VIEWPORTS
 )
+
+if (WIN32)
+	target_compile_definitions(imgui PRIVATE
+		GLFW_EXPOSE_NATIVE_WIN32
+	)
+elseif(APPLE)
+	target_compile_definations(imgui PRIVATE
+		GLFW_EXPOSE_NATIVE_COCOA
+	)
+elseif(UNIX)
+	# TODO: X11 gets exposed for imgui by default without compile defs
+	# have to support wayland later. 
+	find_package(X11 REQUIRED)
+	# target_compile_definitions(imgui PRIVATE
+	# 	GLFW_EXPOSE_NATIVE_X11
+	# )
+
+	target_link_libraries(imgui PUBLIC
+		# X11::X11
+		${CMAKE_DL_LIBS}
+	)
+endif()
 
 if(IC_ENGINE_USE_OPENGL)
     find_package(OpenGL REQUIRED)
