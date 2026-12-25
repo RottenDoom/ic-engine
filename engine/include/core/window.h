@@ -19,28 +19,52 @@ struct IC_API window_props
         {
         }
 };
-
-// Interface representing a desktop system based Window
+	
 class Window
 {
 public:
-        using eventCallbackFn = std::function<void(event &)>;
+	Window(const window_props &props);
+        ~Window();
 
-        virtual ~Window() = default;
+	using eventCallbackFn = std::function<void(event&)>;
 
-        virtual void onUpdate() = 0;
+        void onUpdate();
 
-        virtual unsigned int getWidth() const  = 0;
-        virtual unsigned int getHeight() const = 0;
+        unsigned int getWidth() const { return m_data.width; }
+        unsigned int getHeight() const { return m_data.height; }
 
         // Window attributes
-        virtual void setEventCallback(const eventCallbackFn &callback) = 0;
-        virtual void setVSync(bool enabled)                            = 0;
-        virtual bool isVSync() const                                   = 0;
+        void setEventCallback(const eventCallbackFn &callback) { m_data.eventCallback = callback; }
+        void setVSync(bool enabled);
+        bool isVSync() const;
 
-        virtual GLFWwindow *GetNativeWindow() const = 0;
+        GLFWwindow *GetNativeWindow() const { return m_Window; }
 
-        static Window *create(const window_props &props = window_props());
+        bool        wasWindowResized() { return framebufferResized; }
+        static void framebufferResizeCallback(GLFWwindow *handle, int width, int height);
+
+	static Window *create(const window_props &props);
+
+        bool framebufferResized = false;
+
+private:
+        void init(const window_props &props);
+        void shutdown();
+
+private:
+        GLFWwindow *m_Window;
+        // GraphicsContext* m_Context;
+
+        struct window_data
+        {
+                const char  *title;
+                unsigned int width, height;
+                bool         VSync;
+
+                eventCallbackFn eventCallback;
+        };
+
+        window_data m_data;
 };
 
 }  // namespace ic

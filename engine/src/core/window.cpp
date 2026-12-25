@@ -1,4 +1,9 @@
-#include "core/platform/win32/window_win32.h"
+#include "core/window.h"
+#include "core/events/event.h"
+#include "core/events/application_event.h"
+#include "core/events/key_event.h"
+#include "core/events/mouse_event.h"
+
 #include <GLFW/glfw3.h>
 
 namespace ic
@@ -13,20 +18,20 @@ static void GLFWErrorCallback(int error, const char *description)
 
 Window *Window::create(const window_props &props)
 {
-        return new win32_window(props);
+        return new Window(props);
 }
 
-win32_window::win32_window(const window_props &props)
+Window::Window(const window_props &props)
 {
         init(props);
 }
 
-win32_window::~win32_window()
+Window::~Window()
 {
         shutdown();
 }
 
-void win32_window::init(const window_props &props)
+void Window::init(const window_props &props)
 {
         m_data.title  = props.title;
         m_data.width  = props.width;
@@ -157,13 +162,13 @@ void win32_window::init(const window_props &props)
                                  });
 }
 
-void win32_window::shutdown()
+void Window::shutdown()
 {
         glfwDestroyWindow(m_Window);
         glfwTerminate();
 }
 
-void win32_window::onUpdate()
+void Window::onUpdate()
 {
         glfwPollEvents();
         // Present the backbuffer so rendered content becomes visible
@@ -174,7 +179,7 @@ void win32_window::onUpdate()
         }
 }
 
-void win32_window::setVSync(bool enabled)
+void Window::setVSync(bool enabled)
 {
         if (enabled)
                 glfwSwapInterval(1);
@@ -184,12 +189,12 @@ void win32_window::setVSync(bool enabled)
         m_data.VSync = enabled;
 }
 
-bool win32_window::isVSync() const
+bool Window::isVSync() const
 {
         return m_data.VSync;
 }
 
-void win32_window::framebufferResizeCallback(GLFWwindow *handle, int width, int height)
+void Window::framebufferResizeCallback(GLFWwindow *handle, int width, int height)
 {
         auto w    = reinterpret_cast<window_data *>(glfwGetWindowUserPointer(handle));
         w->width  = width;

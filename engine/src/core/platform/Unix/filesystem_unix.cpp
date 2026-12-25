@@ -3,7 +3,6 @@
 
 #include <time.h>
 #include <sys/stat.h>
-#include <shlobj.h>
 #include <unistd.h>
 #include <dirent.h>
 
@@ -38,7 +37,7 @@ namespace ic
 	char *__platformCalcWriteDir()
 	{
 		// TODO: fixme return base directory for now
-		return __platformCalcBaseDir()
+		return __platformCalcBaseDir();
 	}
 
 
@@ -130,8 +129,8 @@ namespace ic
 		if (!iter || iter->handle == nullptr)
 			return false;
 
-		it->entry = readdir(it->handle);
-		return it->entry != nullptr;
+		iter->entry = readdir(iter->handle);
+		return iter->entry != nullptr;
 	}
 
 	void __platformCloseDir(PlatformDirIterator *iter)
