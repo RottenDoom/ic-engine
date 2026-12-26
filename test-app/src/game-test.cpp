@@ -28,7 +28,7 @@ void update(float deltaTime)
         PlayerComponent        &p      = player.GetComponent<PlayerComponent>();
         ic::TransformComponent &t      = player.GetComponent<ic::TransformComponent>();
 
-        if (ic_input_key_pressed(ic::Key::W))
+        if (ic::input::isKeyPressed(ic::Key::W))
         {
                 t.SetPosition(t.position + glm::vec3(0.0f, p.speed * deltaTime, 0.0f));
                 IC_CORE_INFO("{}, {}, {}", t.position.x, t.position.y, t.position.z);

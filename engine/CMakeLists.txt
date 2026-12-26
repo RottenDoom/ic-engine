@@ -8,7 +8,6 @@ set(CORE_SRC
     src/core/application.cpp
     src/core/filesystem.cpp
     src/core/uuid.cpp
-    src/core/input.cpp
     src/core/logger.cpp
     src/core/allocator.cpp
 

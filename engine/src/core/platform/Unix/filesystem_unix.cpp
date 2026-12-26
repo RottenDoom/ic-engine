@@ -90,7 +90,7 @@ namespace ic
 		return unlink(filename) == 0;
 	}
 
-	uint64_t platformGetLastModTime(const char *filename)
+	uint64_t __platformGetLastModTime(const char *filename)
 	{
 		struct stat file_stat;
 		if (stat(filename, &file_stat) == -1) {
