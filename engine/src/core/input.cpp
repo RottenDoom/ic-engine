@@ -1,12 +1,42 @@
 #include "defines.h"
+#include <GLFW/glfw3.h>
+
 #include "core/input.h"
-
-bool ic_input_key_pressed(ic::KeyCode key)
+#include "core/application.h"
+namespace ic
 {
-        return ic::input::isKeyPressed(key);
-}
 
-bool ic_input_mouse_button_pressed(ic::MouseCode button)
+bool input::isKeyPressed(const KeyCode key)
 {
-        return ic::input::isMouseButtonPressed(button);
+        Window *window     = Application::Get().GetWindow();
+        auto   *glfwWindow = window->GetNativeWindow();
+
+        auto state = glfwGetKey(glfwWindow, static_cast<int32_t>(key));
+        return state == GLFW_PRESS || state == GLFW_REPEAT;
 }
+bool input::isMouseButtonPressed(const MouseCode button)
+{
+        Window *window     = Application::Get().GetWindow();
+        auto   *glfwWindow = window->GetNativeWindow();
+        auto    state      = glfwGetMouseButton(glfwWindow, static_cast<int32_t>(button));
+        return state == GLFW_PRESS;
+}
+std::pair<float, float> input::getMousePosition()
+{
+        Window *window     = Application::Get().GetWindow();
+        auto   *glfwWindow = window->GetNativeWindow();
+        double  xpos, ypos;
+        glfwGetCursorPos(glfwWindow, &xpos, &ypos);
+        return {(float)xpos, (float)ypos};
+}
+float input::getMouseX()
+{
+        auto [x, y] = getMousePosition();
+        return x;
+}
+float input::getMouseY()
+{
+        auto [x, y] = getMousePosition();
+        return y;
+}
+}  // namespace ic

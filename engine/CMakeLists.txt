@@ -2,14 +2,12 @@
 
 set(CORE_SRC
     src/core/platform/mmapped.c
-    src/core/platform/Win32/input_win32.cpp
-    src/core/platform/Win32/window_win32.cpp
-    src/core/platform/Win32/filesystem_win32.cpp
-
+    
+    src/core/input.cpp
+    src/core/window.cpp
     src/core/application.cpp
     src/core/filesystem.cpp
     src/core/uuid.cpp
-    src/core/input.cpp
     src/core/logger.cpp
     src/core/allocator.cpp
 
@@ -46,6 +44,14 @@ set(OPENGL_SRC
 	src/renderer/opengl/render_command.cpp
 	src/renderer/opengl/render_pass.cpp
 	src/renderer/opengl/gpu_resource_cache.cpp
+)
+
+set (WIN32_SRC
+	src/core/platform/Win32/filesystem_win32.cpp
+)
+
+set (UNIX_SRC
+	src/core/platform/Unix/filesystem_unix.cpp
 )
 
 set(VULKAN_SRC
@@ -150,6 +156,12 @@ if(IC_ENGINE_USE_VULKAN)
     endif()
 endif()
 
+if (WIN32)
+	target_sources(engine PRIVATE ${WIN32_SRC})
+elseif(UNIX)
+	target_sources(engine PRIVATE ${UNIX_SRC})
+endif()
+
 set_compiler_options(engine)
 
 set_target_properties(engine PROPERTIES
@@ -180,3 +192,4 @@ install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
     DESTINATION include/ic_engine
     FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp"
 )
+
