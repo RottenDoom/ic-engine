@@ -21,3 +21,4 @@ endfunction()
 
 add_sample(fs filesystem_example.cpp)
 add_sample(asset assets_example.cpp)
+add_sample(logger logging_example.cpp)

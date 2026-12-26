@@ -83,12 +83,13 @@ private:
                 ::ic::Logger::GetClientLogger()->error(__VA_ARGS__);                                                   \
                 ::ic::Logger::HandleError(fmt::format(__VA_ARGS__), false);                                            \
         } while (0)
+
 #define IC_CRITICAL(...)                                                                                               \
         do                                                                                                             \
         {                                                                                                              \
                 ::ic::Logger::GetClientLogger()->critical(__VA_ARGS__);                                                \
                 ::ic::Logger::HandleError(fmt::format(__VA_ARGS__), true);                                             \
-        } while (0)`
+        } while (0)
 
 // error handling macros
 #define IC_ASSERT(condition, ...)                                                                                      \
